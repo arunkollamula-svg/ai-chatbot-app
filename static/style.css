@@ -1,0 +1,274 @@
+:root {
+  color-scheme: dark;
+  --bg: #212121;
+  --bg-elevated: #2f2f2f;
+  --border: #3d3d3d;
+  --text: #ececec;
+  --text-muted: #9b9b9b;
+  --accent: #ffffff;
+  --user-bubble: #2f2f2f;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f9dfa, #a56bff);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.msg-row {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+}
+
+.msg-row.user {
+  justify-content: flex-end;
+}
+
+.msg-row.assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  line-height: 1.55;
+  font-size: 15px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.msg-row.user .bubble {
+  background: var(--user-bubble);
+  border-bottom-right-radius: 4px;
+}
+
+.msg-row.assistant .bubble {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  max-width: 100%;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+.composer {
+  flex-shrink: 0;
+  padding: 8px 16px 18px;
+}
+
+.composer-form {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 10px 10px 10px 20px;
+}
+
+.prompt-input {
+  flex: 1;
+  resize: none;
+  max-height: 200px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.5;
+  padding: 6px 0;
+}
+
+.prompt-input::placeholder {
+  color: var(--text-muted);
+}
+
+.send-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.send-btn:disabled {
+  background: #565656;
+  color: #8a8a8a;
+  cursor: default;
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}
+
+.error-text {
+  color: #ff6b6b;
+}
+
+.bubble.markdown :first-child {
+  margin-top: 0;
+}
+
+.bubble.markdown :last-child {
+  margin-bottom: 0;
+}
+
+.bubble.markdown p {
+  margin: 0 0 12px;
+}
+
+.bubble.markdown ul,
+.bubble.markdown ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.bubble.markdown li {
+  margin: 4px 0;
+}
+
+.bubble.markdown h1,
+.bubble.markdown h2,
+.bubble.markdown h3 {
+  margin: 18px 0 10px;
+  font-weight: 600;
+}
+
+.bubble.markdown a {
+  color: #7db8ff;
+}
+
+.bubble.markdown code {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 13px;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.bubble.markdown pre {
+  background: #171717;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+
+.bubble.markdown pre code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bubble.markdown blockquote {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  color: var(--text-muted);
+}
+
+.bubble.markdown table {
+  border-collapse: collapse;
+  margin: 0 0 12px;
+  width: 100%;
+}
+
+.bubble.markdown th,
+.bubble.markdown td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
